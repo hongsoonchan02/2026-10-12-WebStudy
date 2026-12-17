@@ -1,0 +1,83 @@
+<!-- 
+	79 page 목록
+	목록 출력 : block 속성
+	<ul> : unorder list : 순서없는 출력
+		<ul>
+		 |
+		<li> : 목록 출력 => 메뉴제작
+		
+		사용법
+			<ul>
+				<li>홍길동</li>
+				<li>박문수</li>
+				<li>이순신</li>
+				<li>심청이</li>
+				<li>강감찬</li>
+			</ul>
+		<ol> : orderlist : 순서 있는 출력
+			<ol>
+			 |
+			<li>
+			사용법
+			<ol>
+				<li>홍길동</li>
+				<li>박문수</li>
+				<li>이순신</li>
+				<li>심청이</li>
+				<li>강감찬</li>
+			</ol>
+			
+		<dl> : datalist : 목록 => 제목 / 내용
+		  |
+	  ---------
+	  |       |
+	  
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>&lt;ul&gt;</h1>
+		<ul>
+			<li>홍길동</li>
+			<li>박문수</li>
+			<li>이순신</li>
+			<li>심청이</li>
+			<li>강감찬</li>
+		</ul>
+	<h1>&lt;ol&gt;</h1>
+		<ol>
+			<li>홍길동</li>
+			<li>박문수</li>
+			<li>이순신</li>
+			<li>심청이</li>
+			<li>강감찬</li>
+		</ol>
+	<h1>&lt;ul+ol&gt;</h1>
+		<ul>
+			<li>
+			데이터 처리는 누가 하나요?
+				<ol>
+					<li>자바</li>
+					<li>HTML</li>
+					<li>오라클</li>
+					<li>Spring </li>
+				</ol>
+			</li>
+		</ul>
+	<h1>&lt;dk&gt;</h1>
+		<dl>
+			<dt>자바</dt>
+			<dd>데이터 관리(오라클 / 브라우저 연동)</dd>
+			<dt>오라클</dt>
+			<dd>사이트에 필요한 데이터 저장(공유 데이터)</dd>
+			<dt>HTML/CSS/JavaScript</dt>
+			<dd>브라우저에 출력하는 언어(화면 UI)</dd>
+			<dt>JSP/Servlet</dt>
+			<dd>Java + HTML</dd>
+		</dl>
+</body>
+</html>

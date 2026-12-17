@@ -1,0 +1,37 @@
+<!-- 
+	<img> 이미지 출력
+	<img src="출력할 이미지" width="" height="">
+	         ------------ 폴더 안 / 원격
+	inline 속성 : 출력이 된다	
+	
+	1) 경로 지정
+	2) 원격 주소
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+img {
+	width: 130px;
+	height: 100px;
+	display: block;
+}
+</style>
+</head>
+<body>
+	<h1>폴더에 있는 이미지 (경로 설정)</h1>
+	<a href="https://www.10000recipe.com/recipe/6873683"><img src="../images/r1.jpg"></a>
+	<a href="https://www.10000recipe.com/recipe/6893285"><img src="../images/r2.jpg"></a>
+	<img src="../images/r3.jpg">
+	<img src="../images/r4.jpg">
+	<img src="../images/r6.jpg" onerror="this.src='no-image.jpg'">
+	<h1>원격으로 이미지 출력</h1>
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2016/07/26/5310429a38ab57895bddaabd608f1ac21_m.jpg">
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2024/01/23/32d270a7a86b2b6392accbff09c07a1a1_m.jpg">
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2018/09/14/caddf21e43f4e734ff3ee24b8b2a4d501_m.jpg">
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2017/06/28/f700b6cfd480b078762c3c38fe874dd01_m.jpg">
+	<img src="https://recipe1.ezmember.co.kr/cache/recipe/2019/01/31/e8cab950076b23a80f16dd7858dd514e1_m.jpg">
+</body>
+</html> 
