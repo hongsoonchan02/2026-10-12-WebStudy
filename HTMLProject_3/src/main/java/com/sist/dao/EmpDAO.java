@@ -27,7 +27,7 @@ public class EmpDAO {
 	   }
 	   // 2. 오라클 연결 
 	   public void getConnection()
-	   {
+	   {    
 		   try
 		   {
 			   conn=DriverManager.getConnection(URL,"hr","happy");
