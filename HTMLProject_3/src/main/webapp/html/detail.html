@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+        <table border=1 bordercolor=black width=800>
+                <tr>
+                  <th width=20% class="text-center bg-success text-white">번호</th>
+                  <td width=30% class="text-center" id="no"></td>
+                  <th width=20% class="text-center bg-success text-white">작성일</th>
+                  <td width=30% class="text-center"></td>
+                </tr>
+                <tr>
+                  <th width=20% class="text-center bg-success text-white">이름</th>
+                  <td width=30% class="text-center"></td>
+                  <th width=20% class="text-center bg-success text-white">조회수</th>
+                  <td width=30% class="text-center"></td>
+                </tr>
+                <tr>
+                  <th width=20% class="text-center bg-success text-white">제목</th>
+                  <td colspan="3"></td>
+                </tr>
+                <tr>
+                  <td colspan="4" class="text-left" valign="top" height="200">
+                    <pre style="white-space: pre-wrap;background: white;border:none"></pre>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="4" class="text-right">
+                    <a href="../board/update.do?no=${vo.no }" class="btn btn-outline-warning btn-xs rounded-pill px-3">
+                     <i class="fa fa-pencil"></i> 수정
+                    </a>
+                    <span class="btn btn-outline-info btn-xs rounded-pill px-3" id="delSpan">
+                     <i class="fa fa-trash"></i> <span id="delText">삭제</span>
+                    </span>
+                    <a href="../board/list.do" class="btn btn-outline-success btn-xs rounded-pill px-3">
+                     <i class="fa fa-list"></i> 목록
+                    </a>
+                  </td>
+                </tr>
+                <tr style="display:none" id="delTr">
+                  <td colspan="4" class="text-right">
+                    비밀번호:<input type="password" id=pwd size=15 class="form-control-sm">
+                    <button type=button class="btn-outline-success btn-sm" id="delBtn">
+                     <i class="fa fa-trash"></i> 삭제
+                    </button>
+                  </td>
+                </tr>
+              </table>
+</body>
+</html>

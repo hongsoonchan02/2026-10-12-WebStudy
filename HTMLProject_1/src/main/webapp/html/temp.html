@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS SELECTOR LAB</title>
+
+<style>
+/* ==================================
+   1. 전체 기본 디자인
+================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #f4f6fa;
+    color: #263247;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    color: #172554;
+}
+
+h2 {
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+    margin-top: 35px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.desc {
+    color: #64748b;
+    font-size: 14px;
+}
+
+code {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+.demo {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+/* ==================================
+   2. 전체 / 태그 / ID / CLASS
+================================== */
+
+/* 전체 선택자 */
+* {
+    font-family: inherit;
+}
+
+/* 태그 선택자 */
+.tag-title {
+    color: #2563eb;
+}
+
+/* ID 선택자 */
+#unique {
+    background: #dbeafe;
+    padding: 10px;
+    border-left: 5px solid #2563eb;
+}
+
+/* CLASS 선택자 */
+.subject {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 4px;
+    border-radius: 7px;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+/* 여러 CLASS 동시 사용 */
+.subject.important {
+    background: #fee2e2;
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* ==================================
+   3. 속성 선택자
+================================== */
+
+/* 속성값 일치 */
+input[type="text"] {
+    border: 2px solid #3b82f6;
+}
+
+/* 특정 문자열로 시작 */
+a[href^="https"] {
+    color: #16a34a;
+}
+
+/* 특정 문자열로 끝남 */
+img[src$=".jpg"] {
+    border: 3px solid #16a34a;
+}
+
+/* 특정 문자열 포함 */
+img[src*="recipe"] {
+    border-radius: 50%;
+}
+
+input {
+    padding: 9px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 1px solid #cbd5e1;
+}
+
+/* ==================================
+   4. 후손 / 자식 선택자
+================================== */
+
+.parent span {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* 바로 아래 자식만 선택 */
+.parent > span {
+    background: #fef3c7;
+    padding: 5px;
+}
+
+/* ==================================
+   5. 동위 선택자
+================================== */
+
+/* 바로 다음 형제 하나 */
+.sibling h3 + p {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* 뒤에 나오는 모든 형제 */
+.sibling h3 ~ p {
+    border-left: 3px solid #93c5fd;
+    padding-left: 10px;
+}
+
+/* ==================================
+   6. 반응 선택자
+================================== */
+
+.hover-box {
+    padding: 15px;
+    background: #dbeafe;
+    transition: .3s;
+    border-radius: 8px;
+}
+
+.hover-box:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.hover-box:active {
+    background: #dc2626;
+}
+
+/* ==================================
+   7. 상태 선택자
+================================== */
+
+input:focus {
+    outline: 3px solid #bfdbfe;
+    background: #eff6ff;
+}
+
+input:enabled {
+    color: #1e293b;
+}
+
+input:disabled {
+    background: #e5e7eb;
+    cursor: not-allowed;
+}
+
+input[type="checkbox"]:checked + label {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* ==================================
+   8. 구조 선택자
+================================== */
+
+.list li:first-child {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.list li:last-child {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.list li:nth-child(2n) {
+    background: #dbeafe;
+}
+
+.list li:nth-child(2n+1) {
+    background: #f1f5f9;
+}
+
+.list li {
+    padding: 8px;
+    margin: 3px;
+}
+
+/* ==================================
+   9. 가상 요소
+================================== */
+
+.new::after {
+    content: " NEW";
+    background: #ef4444;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.required::before {
+    content: "* ";
+    color: red;
+    font-weight: bold;
+}
+
+/* ==================================
+   10. CSS 단위 / 색상
+================================== */
+
+.font-small {
+    font-size: 16px;
+}
+
+.font-medium {
+    font-size: 1.5em;
+}
+
+.font-large {
+    font-size: 200%;
+}
+
+.color-rgb {
+    color: rgb(37, 99, 235);
+}
+
+.color-rgba {
+    background: rgba(37, 99, 235, .15);
+}
+
+.color-hex {
+    color: #16a34a;
+}
+
+/* ==================================
+   11. 실무 종합 예제
+================================== */
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.movie {
+    padding: 15px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    transition: .3s;
+}
+
+.movie:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.1);
+}
+
+.movie img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.movie:nth-child(2n) {
+    background: #f0f9ff;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+    .section {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>CSS SELECTOR LAB</h1>
+<p class="desc">CSS 선택자의 원리와 실무 활용을 한 페이지에서 학습합니다.</p>
+
+<!-- 1. 기본 선택자 -->
+<div class="section">
+<h2>01. 기본 선택자</h2>
+<p class="desc">전체 / 태그 / ID / CLASS</p>
+
+<h3 class="tag-title">태그 선택자 : h3</h3>
+<div id="unique">ID 선택자 : #unique</div>
+
+<p class="subject">Java</p>
+<p class="subject">Oracle</p>
+<p class="subject important">Spring Boot</p>
+
+<p>실무 활용 : 공통 디자인은 CLASS, 특정 영역 식별은 ID를 사용합니다.</p>
+</div>
+
+<!-- 2. 속성 선택자 -->
+<div class="section">
+<h2>02. 속성 선택자</h2>
+
+<p class="desc">HTML 태그의 속성값을 기준으로 선택합니다.</p>
+
+<input type="text" placeholder="text 입력">
+<input type="password" placeholder="password 입력">
+<input type="button" value="버튼">
+<br><br>
+
+<a href="https://example.com">HTTPS 링크</a>
+<br><br>
+
+<img src="recipe1.jpg" width="80" alt="레시피 이미지">
+<img src="movie.jpg" width="80" alt="영화 이미지">
+
+<p><code>[type="text"]</code> 정확히 일치</p>
+<p><code>[href^="https"]</code> https로 시작</p>
+<p><code>[src$=".jpg"]</code> .jpg로 끝남</p>
+<p><code>[src*="recipe"]</code> recipe 포함</p>
+</div>
+
+<!-- 3. 후손 / 자식 -->
+<div class="section">
+<h2>03. 후손 / 자식 선택자</h2>
+
+<div class="parent">
+    <h3>부모 DIV</h3>
+    <span>바로 아래 자식 SPAN</span>
+
+    <div>
+        <span>안쪽 DIV의 후손 SPAN</span>
+    </div>
+</div>
+
+<p><code>.parent span</code> 모든 후손 SPAN</p>
+<p><code>.parent > span</code> 바로 아래 자식 SPAN</p>
+</div>
+
+<!-- 4. 동위 -->
+<div class="section">
+<h2>04. 동위 선택자</h2>
+
+<div class="sibling">
+    <h3>기준 태그 H3</h3>
+    <p>첫 번째 P : h3 + p</p>
+    <p>두 번째 P : h3 ~ p</p>
+    <p>세 번째 P : h3 ~ p</p>
+</div>
+</div>
+
+<!-- 5. 반응 -->
+<div class="section">
+<h2>05. 반응 선택자</h2>
+
+<div class="hover-box">
+마우스를 올려보세요 : hover
+</div>
+<p class="desc">마우스를 누르는 동안에는 active 상태가 됩니다.</p>
+</div>
+
+<!-- 6. 상태 -->
+<div class="section">
+<h2>06. 상태 선택자</h2>
+
+<input type="text" placeholder="입력 가능">
+<input type="text" value="비활성화" disabled>
+
+<br><br>
+
+<input type="checkbox" id="agree">
+<label for="agree">약관에 동의합니다.</label>
+</div>
+
+<!-- 7. 구조 -->
+<div class="section">
+<h2>07. 구조 선택자</h2>
+
+<ul class="list">
+    <li>데이터 1 : first-child</li>
+    <li>데이터 2 : nth-child(2n)</li>
+    <li>데이터 3 : nth-child(2n+1)</li>
+    <li>데이터 4 : nth-child(2n)</li>
+    <li>데이터 5 : nth-child(2n+1)</li>
+    <li>데이터 6 : last-child</li>
+</ul>
+</div>
+
+<!-- 8. 가상 요소 -->
+<div class="section">
+<h2>08. 가상 요소</h2>
+
+<ul>
+    <li class="new">신상품</li>
+    <li>일반 상품</li>
+    <li class="required">필수 항목</li>
+</ul>
+</div>
+
+<!-- 9. 단위 / 색상 -->
+<div class="section">
+<h2>09. CSS 단위와 색상</h2>
+
+<p class="font-small">16px : 기본 크기</p>
+<p class="font-medium">1.5em : 부모 글자 크기의 1.5배</p>
+<p class="font-large">200% : 기준 글자 크기의 2배</p>
+
+<p class="color-rgb">RGB 색상</p>
+<p class="color-rgba">RGBA 투명 색상</p>
+<p class="color-hex">HEX 색상</p>
+</div>
+
+<!-- 10. 종합 -->
+<div class="section">
+<h2>10. 실무 종합 예제 : 영화 목록</h2>
+
+<div class="movie-list">
+    <div class="movie">
+        <img src="m1.jpg" alt="영화 포스터">
+        <h3>영화 1</h3>
+        <p>드라마</p>
+    </div>
+
+    <div class="movie">
+        <img src="m2.jpg" alt="영화 포스터">
+        <h3>영화 2</h3>
+        <p>액션</p>
+    </div>
+
+    <div class="movie">
+        <img src="m3.jpg" alt="영화 포스터">
+        <h3>영화 3</h3>
+        <p>코미디</p>
+    </div>
+
+    <div class="movie">
+        <img src="m4.jpg" alt="영화 포스터">
+        <h3>영화 4</h3>
+        <p>SF</p>
+    </div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
