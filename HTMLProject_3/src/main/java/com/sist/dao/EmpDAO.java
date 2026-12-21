@@ -17,7 +17,7 @@ public class EmpDAO {
 	   // 1. 드라이버 등록 => 한번만 등록 => 생성자 
 	   public EmpDAO()
 	   {
-		   try  
+		   try    
 		   {
 			   Class.forName("oracle.jdbc.driver.OracleDriver");
 		   }catch(Exception ex)
