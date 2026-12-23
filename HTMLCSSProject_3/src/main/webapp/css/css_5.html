@@ -1,0 +1,51 @@
+<!-- 
+	배경 이미지
+	background-image: url() 
+	background-repeat: repeat / no-repeat
+	background-size: cover, contain, width=?, height=?
+							| 이미지 전체가 보이도록 맞춤
+					 | 영역에 이미지를 채워준다 (일부가 잘릴 수 있다)
+			         auto : 원본 크기
+	background-position: center, left, right, top, bottom
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/* 
+	repeat : 가로 / 세로 반복
+	repeat-x : 가로 반복
+	repeat-y : 세로 반복
+	no-repeat : 반복 없음 
+*/
+
+.box1 {
+	width: 300px;
+	height: 150px;
+	background-image: url("https://picsum.photos/seed/picsum/200/300");
+	background-repeat: no-repeat;
+	border: 2px solid red;
+	background-size: cover;
+	background-position: bottom;
+} 
+
+.box2 {
+	width: 300px;
+	height: 150px;
+	background-image: url("https://picsum.photos/id/237/200/300");
+	background-repeat: no-repeat;
+	border: 2px solid red;
+	background-size: 100% 100%;
+	color: white;
+}
+
+</style>
+</head>
+<body>
+	<div class="box1"></div>
+	<br>
+	<div class="box2">강아지</div>
+</body>
+</html>

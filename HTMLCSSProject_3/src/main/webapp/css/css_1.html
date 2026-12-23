@@ -1,0 +1,56 @@
+<!-- 
+	
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+/* 한개에 파일에서만 적용 : 내부 CSS */
+.box {
+	width: 150px;
+	height: 80px;
+	background: lightgreen;
+	margin: 10px; /* 약식 */
+	text-align: center; /* 글자 정렬 */
+	line-height: 80px; /* 자간 */
+	display: inline-block;
+}
+
+.hidden {
+	/* visibility: hidden; */
+	visibility: visible;
+}
+
+.none {
+	/* display: none; */
+	display: '';
+}
+
+.opacity {
+	/* opacity: 0.1; */
+	opacity: 1;
+}
+/*
+	visibility : 보이는지만 제어
+	display : 요소의 배치 공간까지 제어
+	opacity : 투명도 조절 ()
+*/
+</style>
+</head>
+<body>
+	<h2>CSS 가시속성 : visibility / display / opacity</h2>
+	<div class="box">BOX 1</div>
+	<div class="box hidden">BOX 2</div>
+	<div class="box">BOX 3</div>
+	<hr>
+	<div class="box">BOX 4</div>
+	<div class="box none">BOX 5</div>
+	<div class="box">BOX 6</div>
+	<hr>
+	<div class="box">BOX 7</div>
+	<div class="box opacity">BOX 8</div>
+	<div class="box">BOX 9</div>
+</body>
+</html>

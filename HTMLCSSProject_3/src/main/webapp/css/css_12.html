@@ -1,0 +1,134 @@
+<!-- 
+	텍스트 => 정렬 / 들여쓰기 / 줄바꿈 / underline / overline
+	
+	정렬 : 가로 = text-align / 세로 = vertical-align
+	---------   ----------        ---------------
+	                              top : 위쪽
+	                              bottom : 아래쪽
+	                              middle : 가운데
+				left : 왼쪽 정렬 => 글자가 다른 경우
+				center : 가운데 정렬
+				right : 오른쪽 정렬
+				justify : 양쪽 정렬 ==> 이미지 => 레이아웃 (화면 분할)
+	라인선 : text-decoration : none / underline / overline
+	white-space : 공백 / 줄바꿈
+		normal : 자동 줄바꿈 / 연속 공백 합침
+		nowrap : 자동 줄바꿈 안함
+		pre-wrap : 공백과 줄바꿈 유지 / 자동 줄바꿈
+	text-overflow : 글자수가 범위를 벗어난 경우
+		clip : 잘라버린다
+		ellipsis : ...
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style type="text/css">
+
+.line1 {
+	text-decoration: underline;
+}
+
+.line2 {
+	text-decoration: overline;
+}
+
+.center {
+	text-align: center;
+}
+
+.left {
+	text-align: left;
+}
+
+.right {
+	text-align: right;
+}
+
+.top {
+	vertical-align: top;
+}
+
+.line3 {
+	text-align: right;
+}
+
+.line3 a {
+	color: black;
+	text-decoration: none;
+}
+
+.line3 a:hover {
+	color: lightgreen;
+	text-decoration: underline;
+}
+
+.top2 {
+	vertical_align: top;
+}
+
+.top2 pre {
+	white-space: pre-wrap; /* 자동 줄바꿈 */
+}
+
+.aa {
+	width: 180px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: clip;
+	border: 1px solid blue;
+}
+
+.bb {
+	width: 180px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	border: 1px solid blue;
+}
+
+</style>
+</head>
+<body>
+	<h1>글자 정렬 (text-align, vertical-align)</h1>
+	<table border=1 bordercolor=black width=800>
+		<tr>
+			<th>번호</th>
+			<th>제목</th>
+			<th>이름</th>
+			<th>작성일</th>
+			<th>조회수</th>
+		</tr>
+		<tr>
+			<td class="center">1</td>
+			<td class="left line1">CSS font 속성</td>
+			<td class="center line2">CSS 수정이 가능</td>
+			<td class="center">홍길동</td>
+			<td class="right">2</td>
+		</tr>
+		<tr>
+			<td colspan="5" class="top" height=200>
+				속성 : 박스 속성, 배경 속성, 글자 속성, 위치 속성, 가시 속성
+					  유동 속성, 위치 속성,
+			</td>
+		</tr>
+		<tr>
+			<td colspan="5" class="line3">
+				<a href="#">답변</a>
+				<a href="#">수정</a>
+				<a href="#">삭제</a>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="5" class="top2" height="200">
+				<pre>이들은 성명서를 통해 조 대법원장에 대한 탄핵소추가 '만시지탄'이라고 지적했다. 지난해 5월 1일 조기 대통령 선거를 33일 앞두고 대법원이 이재명 당시 후보의 공직선거법상 허위사실공표죄 사건을 전원합의체 회부 9일 만에 유죄 취지로 파기환송했을 때 이미 탄핵이 이뤄졌어야 한다는 것이다.
+				</pre>
+			</td>
+		</tr>
+	</table>
+	<h1>text-overflow</h1>
+	<p class="aa">이들은 성명서를 통해 조 대법원장에 대한 탄핵소추가 '만시지탄'이라고 지적했다.</p>
+	<p class="bb">이들은 성명서를 통해 조 대법원	장에 대한 탄핵소추가 '만시지탄'이라고 지적했다.</p>
+</body>
+</html>
