@@ -105,3 +105,34 @@
 | **4** | 클래스(`.class`), 속성(`[attr]`), 가상 클래스(`:hover`) | `(0, 1, 0)` |
 | **5** | 태그(`div`), 가상 요소(`::after`) | `(0, 0, 1)` |
 | **6** | 전체 선택자(`*`), 결합자(`+`, `~` 등) | `(0, 0, 0)` |
+-----------
+# CSS 속성 정리
+## CSS 박스 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `width` / `height` | 요소의 너비와 높이 | `100px`, `50%`, `100vw`, `auto` | 인라인(`span`, `a`) 요소에는 적용 불가. 반응형에서는 `max-width` 활용 |
+| `margin` | 요소 **바깥쪽** 여백 | `10px`, `10px 20px`, `0 auto` | 블록 요소 가로 중앙 정렬 시 `margin: 0 auto` 사용. 상하 인접 시 **마진 상쇄(Collapse)** 주의 |
+| `padding` | 요소 **안쪽** 여백 | `10px`, `10px 20px 15px 5px` | 배경색(`background`)이 적용되는 영역. 음수 값 사용 불가 |
+| `border` | 요소의 테두리 | `1px solid #ccc`, `none` | `두께 스타일 색상` 순으로 단축 작성. 모서리 둥글게는 `border-radius` |
+| `box-sizing` | 너비/높이 계산 기준 | `content-box`(기본), `border-box` | **실무 필수**: `* { box-sizing: border-box; }`로 설정해야 `padding`·`border`가 크기에 포함되어 레이아웃이 안 깨짐 |
+| `overflow` | 내용이 박스를 넘칠 때 처리 | `visible`, `hidden`, `scroll`, `auto` | 필요할 때만 스크롤을 띄우는 `auto`나 영역 밖을 잘라내는 `hidden` 주로 사용 |
+| `display` | 박스의 배치 유형 결정 | `block`, `inline`, `inline-block`, `none` | `none`은 렌더링에서 제외(공간 차지 X). 공간은 유지하고 숨기려면 `visibility: hidden` |
+
+## CSS 가시 속성 (Display & Visibility)
+
+### 1. 주요 가시 속성
+
+| 속성 | 역할 | 주요 값 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `display` | 요소의 렌더링 방식 및 배치 유형 결정 | `none`, `block`, `inline`, `inline-block`, `flex`, `grid` | `block`은 줄바꿈·크기 지정 가능, `inline`은 내용 크기만큼 차지하며 `width`/`height` 적용 불가 |
+| `visibility` | 요소의 화면 표시 여부 제어 | `visible`(기본), `hidden`, `collapse` | `hidden`은 화면에서 보이지 않지만 **원래 차지하던 공간은 그대로 유지** |
+| `opacity` | 요소 전체의 투명도 조절 | `0`(완전 투명) ~ `1`(완전 불투명) | 자식 요소까지 함께 투명해짐. 배경만 투명하게 하려면 `rgba()` 사용 |
+
+### 2. 요소 숨김 방식 비교 (실무·면접 핵심)
+
+| 속성 | 화면 표시 | 레이아웃 공간 차지 | 클릭 등 이벤트 발생 | 자식 요소에 재표시 가능 여부 |
+| --- | --- | --- | --- | --- |
+| `display: none` | X | X (렌더 트리에서 제외) | X | 불가 |
+| `visibility: hidden` | X | O | X | 가능 (자식에 `visibility: visible` 지정 시) |
+| `opacity: 0` | X | O | **O** (투명한 상태로 클릭됨) | 불가 (부모의 투명도를 상속받아 제한됨) |
