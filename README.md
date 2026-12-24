@@ -136,3 +136,35 @@
 | `display: none` | X | X (렌더 트리에서 제외) | X | 불가 |
 | `visibility: hidden` | X | O | X | 가능 (자식에 `visibility: visible` 지정 시) |
 | `opacity: 0` | X | O | **O** (투명한 상태로 클릭됨) | 불가 (부모의 투명도를 상속받아 제한됨) |
+
+## CSS 배경 속성 (Background)
+
+### 1. 주요 배경 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `background-color` | 요소의 배경색 지정 | `#fff`, `rgba(0, 0, 0, 0.5)`, `transparent`(기본) | `background-image` 뒤(하단 레이어)에 그려짐. 이미지 로드 실패 시 대체 색상 역할 |
+| `background-image` | 배경 이미지 또는 그라데이션 삽입 | `url("img.png")`, `linear-gradient(...)`, `none`(기본) | 쉼표(`,`)로 여러 개 겹쳐 지정 가능하며, **먼저 적은 항목이 위쪽**에 표시됨 |
+| `background-repeat` | 배경 이미지 반복 방식 설정 | `repeat`(기본), `no-repeat`, `repeat-x`, `repeat-y`, `space`, `round` | 단일 배너·아이콘 배치 시 `no-repeat` 지정 필수 |
+| `background-position` | 배경 이미지 시작 위치 지정 | `center`, `top left`, `50% 50%`, `10px 20px` | 단일 값만 쓰면 나머지는 `center`로 취급 (예: `top` = `top center`) |
+| `background-size` | 배경 이미지 크기 조절 | `auto`(기본), `cover`, `contain`, `100% 100%`, `200px auto` | 비율이 깨지지 않도록 `100% 100%` 대신 `cover` 또는 `contain` 사용 권장 |
+| `background-attachment` | 스크롤 시 배경 고정 여부 | `scroll`(기본), `fixed`, `local` | `fixed`는 뷰포트 기준 고정(패럴랙스 효과). iOS Safari 등 일부 모바일 브라우저에서 오작동·성능 제약이 생길 수 있음 |
+| `background-origin` | 배경 이미지의 배치 기준 영역 | `padding-box`(기본), `border-box`, `content-box` | 이미지가 `border` 밑까지 들어갈지, `content` 안쪽부터 시작할지 결정 |
+| `background-clip` | 배경(색/이미지)이 칠해지는 영역 | `border-box`(기본), `padding-box`, `content-box` | 점선 `border` 아래로 배경색이 비치는 것을 막을 때 `padding-box` 활용 |
+| `background` | 위 속성들의 단축(Shorthand) 표기 | `url("a.jpg") center / cover no-repeat #000` | `size`는 반드시 `position` 바로 뒤에 `/`로 구분해 작성. **생략한 하위 속성은 초기값으로 리셋**되므로 덮어쓰기 주의 |
+
+### 2. `background-size` 선택 기준 (`cover` vs `contain`)
+
+| 값 | 비율 유지 | 영역 채움 / 잘림 여부 | 적합한 상황 (선택 기준) |
+| --- | --- | --- | --- |
+| `cover` | O | 영역을 빈틈없이 채움 (넘치는 부분 잘림) | 히어로 배너, 카드 썸네일 등 **빈 여백 없이 꽉 차야 하는 배경** |
+| `contain` | O | 이미지 전체가 보이도록 맞춤 (빈 여백 발생 가능) | 로고, 제품 사진, 아이콘 등 **일부라도 잘리면 안 되는 이미지** |
+
+### 3. `background-image` vs `<img>` 선택 기준 (면접 빈출)
+
+| 비교 항목 | `background-image` (CSS) | `<img>` (HTML) |
+| --- | --- | --- |
+| 의미 및 SEO | 단순 장식용 (검색엔진·스크린 리더에 인식되지 않음) | 핵심 콘텐츠 (`alt` 속성으로 SEO 및 웹 접근성 확보) |
+| 지연 로딩·최적화 | 기본 미지원 (JS 등 별도 처리 필요) | `loading="lazy"`, `srcset` 등 브라우저 기본 기능 지원 |
+| 인쇄·우클릭 저장 | 브라우저 기본 인쇄 시 생략되는 경우가 많음 | 기본 인쇄 및 이미지 저장 지원 |
+| 적합한 상황 | 배경 패턴, 장식 그래픽, 텍스트 위 커버 배너 | 상품 사진, 게시글 첨부 이미지, 프로필 사진 등 **데이터성 이미지** |
