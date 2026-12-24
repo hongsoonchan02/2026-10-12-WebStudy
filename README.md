@@ -168,3 +168,74 @@
 | 지연 로딩·최적화 | 기본 미지원 (JS 등 별도 처리 필요) | `loading="lazy"`, `srcset` 등 브라우저 기본 기능 지원 |
 | 인쇄·우클릭 저장 | 브라우저 기본 인쇄 시 생략되는 경우가 많음 | 기본 인쇄 및 이미지 저장 지원 |
 | 적합한 상황 | 배경 패턴, 장식 그래픽, 텍스트 위 커버 배너 | 상품 사진, 게시글 첨부 이미지, 프로필 사진 등 **데이터성 이미지** |
+
+## CSS 문자 속성 (Font & Text)
+
+### 1. 주요 문자 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `font-family` | 글꼴 지정 | `"Pretendard", Arial, sans-serif` | 앞의 폰트가 없으면 다음 폰트로 대체. 마지막에 일반 패밀리(`sans-serif`, `serif`, `monospace`) 지정 권장 |
+| `font-size` | 글자 크기 | `16px`, `1rem`, `1.2em` | 유지보수·접근성 측면에서 `px`보다 루트(`html`) 기준 단위인 `rem` 주로 사용 |
+| `font-weight` | 글자 굵기 | `400`(`normal`), `700`(`bold`), `100`~`900` | 폰트 파일이 지원하는 굵기만 정확히 렌더링됨(미지원 시 브라우저 근사·합성 처리) |
+| `font-style` | 글자 기울임 | `normal`, `italic`, `oblique` | 강조 의미가 필요하면 CSS 대신 HTML `<em>` 태그 사용 |
+| `line-height` | 줄 간격(행간) | `1.5`, `150%`, `24px` | 단위 없는 숫자(`1.5`) 권장. `%`·`px`는 계산된 길이가 상속되지만, 단위 없는 값은 **배율** 자체가 상속됨 |
+| `letter-spacing` | 글자 간격(자간) | `normal`, `-0.02em`, `1px` | 글자 크기에 비례하도록 `px`보다 `em` 단위가 유리 |
+| `color` | 글자 색상 | `#111827`, `rgba(0, 0, 0, 0.8)`, `currentColor` | 하위 요소로 상속됨. `a` 태그는 브라우저 기본 스타일 때문에 별도 지정 필요 |
+| `text-align` | 인라인 콘텐츠 가로 정렬 | `left`, `right`, `center`, `justify` | 블록 요소 자체가 아니라 블록 **내부**의 텍스트·인라인 요소를 정렬 |
+| `text-decoration` | 텍스트 선 장식 | `none`, `underline`, `line-through` | `a` 태그 기본 밑줄 제거(`none`)에 주로 사용. 밑줄 위치 조정은 `text-underline-offset` 활용 |
+| `text-transform` | 영문 대소문자 변환 | `none`, `uppercase`, `lowercase`, `capitalize` | 실제 HTML 텍스트 데이터는 바꾸지 않고 화면 표시만 변환 |
+| `vertical-align` | 인라인·표 셀 세로 정렬 | `baseline`(기본), `middle`, `top`, `bottom` | 일반 블록(`div`) 내부 세로 정렬에는 동작하지 않음(인라인, `inline-block`, `table-cell` 전용) |
+| `white-space` | 공백·줄바꿈 처리 | `normal`, `nowrap`, `pre`, `pre-wrap`, `pre-line` | `nowrap`은 한 줄 고정(말줄임 필수). DB에서 온 개행(`\n`)을 출력할 때 `pre-line`이나 `pre-wrap` 사용 |
+| `word-break` | 단어 줄바꿈 기준 | `normal`, `break-all`, `keep-all` | 한글이 단어 중간에서 끊기는 것을 막으려면 `keep-all` 지정 |
+| `overflow-wrap` | 영역 초과 긴 단어 줄바꿈 | `normal`, `break-word`, `anywhere` | 기존 `word-wrap`의 표준 속성명. 긴 URL·영문 연속 문자열의 레이아웃 이탈 방지에 필수 |
+| `text-overflow` | 넘친 텍스트 표시 방식 | `clip`(기본), `ellipsis` | 단독 동작 불가. `overflow: hidden` + `white-space: nowrap`과 함께 사용해야 `...` 처리됨 |
+
+### 2. 실무 빈출 문자 처리 조합
+
+| 목적 | 필수 속성 조합 | 비고 |
+| --- | --- | --- |
+| **한 줄 말줄임(`...`)** | `overflow: hidden; white-space: nowrap; text-overflow: ellipsis;` | 요소에 너비(`width` 또는 `max-width`) 제한이 있어야 동작 |
+| **여러 줄 말줄임** | `display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;` | 비표준 접두사 기반이나 주요 브라우저에서 사실상 표준처럼 사용 |
+| **게시글 개행(`\n`) 유지** | `white-space: pre-wrap; overflow-wrap: break-word;` | 공백과 줄바꿈을 유지하면서 영역을 넘는 긴 단어도 자동 줄바꿈 |
+
+---
+
+## CSS 위치 속성 (Position & Stacking)
+
+### 1. 주요 위치 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `position` | 요소의 배치 기준 결정 | `static`, `relative`, `absolute`, `fixed`, `sticky` | 기본값은 `static`. 아래 선택 기준 표 참고 |
+| `top` / `right` / `bottom` / `left` | 기준점으로부터의 이동 거리 | `0`, `10px`, `50%`, `auto` | `position: static`에서는 무시됨. 네 방향 단축 속성 `inset` 사용 가능(예: `inset: 0`) |
+| `z-index` | 쌓임 순서(앞/뒤 층위) | `auto`(기본), `0`, `10`, `100`, `-1` | 일반적으로 `position: static`에는 미적용(Flex·Grid 아이템은 예외). **쌓임 맥락(Stacking Context)** 안에 갇히므로 `9999` 남발은 안티패턴 |
+
+### 2. `position` 값 비교 및 선택 기준
+
+| 값 | 문서 흐름(Flow) 유지 | 이동 기준점 | 적합한 상황 (선택 기준) |
+| --- | --- | --- | --- |
+| `static` (기본) | O | 이동 불가 (`top` 등 무시) | 별도 위치 제어가 필요 없는 일반 배치 |
+| `relative` | O (원래 공간 유지) | 자기 자신의 원래 위치 | 미세 위치 이동, **자식 `absolute` 요소의 기준점(부모) 지정** |
+| `absolute` | X (공간 제거) | `static`이 아닌 가장 가까운 조상 (없으면 초기 컨테이닝 블록) | 카드 위 배지, 드롭다운 메뉴, 툴팁 등 부모 기준 정밀 겹침 배치 |
+| `fixed` | X (공간 제거) | 뷰포트(브라우저 화면) (조상에 `transform`·`filter` 등 있으면 그 조상 기준) | 상단 고정 헤더, 모달 배경(Overlay), 플로팅 Top 버튼 |
+| `sticky` | O (임계점 도달 전) | 가장 가까운 스크롤 컨테이너 | 표(`thead`) 헤더 고정, 긴 본문의 섹션 제목·목차 고정 (조상에 `overflow: hidden` 시 미동작 주의) |
+
+---
+
+## CSS 유동 속성 (Float & Clear)
+
+### 1. 주요 유동 속성
+
+| 속성 | 역할 | 주요 값 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `float` | 요소를 좌/우로 띄워 인라인 요소가 감싸게 함 | `none`(기본), `left`, `right`, `inline-start`, `inline-end` | 문서 일반 흐름에서 벗어나 **부모 높이가 `0`으로 무너지는 현상(Height Collapse)** 발생. 부모에 `display: flow-root` 또는 `::after` Clearfix(`content: ""; display: block; clear: both;`)로 복원 |
+| `clear` | 앞선 `float`의 영향을 해제 | `none`(기본), `left`, `right`, `both` | `float` 다음 요소가 옆으로 파고들지 않도록 아래로 내릴 때 `clear: both` 지정 |
+
+### 2. 배치 방식 선택 기준 (`float` vs `Flexbox` vs `Grid`)
+
+| 방식 | 배치 특성 | 적합한 상황 (선택 기준) |
+| --- | --- | --- |
+| `float` | 텍스트가 요소를 감싸는 유동 배치 (레이아웃 용도는 **레거시**) | 기사·블로그 본문에서 이미지 주변을 글자로 감싸는 **원래 목적**에만 제한적으로 사용 |
+| `Flexbox` | 1차원 정렬 (가로 또는 세로 한 축) | 내비게이션 바, 버튼 그룹, 카드 내부 정렬, 요소 중앙 정렬 |
+| `CSS Grid` | 2차원 격자 정렬 (행과 열 동시 제어) | 대시보드, 갤러리, 전체 페이지 골격 레이아웃 |
