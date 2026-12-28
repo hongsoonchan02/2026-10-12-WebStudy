@@ -232,10 +232,74 @@
 | `float` | 요소를 좌/우로 띄워 인라인 요소가 감싸게 함 | `none`(기본), `left`, `right`, `inline-start`, `inline-end` | 문서 일반 흐름에서 벗어나 **부모 높이가 `0`으로 무너지는 현상(Height Collapse)** 발생. 부모에 `display: flow-root` 또는 `::after` Clearfix(`content: ""; display: block; clear: both;`)로 복원 |
 | `clear` | 앞선 `float`의 영향을 해제 | `none`(기본), `left`, `right`, `both` | `float` 다음 요소가 옆으로 파고들지 않도록 아래로 내릴 때 `clear: both` 지정 |
 
-### 2. 배치 방식 선택 기준 (`float` vs `Flexbox` vs `Grid`)
+## CSS Flexbox (1차원 레이아웃)
 
-| 방식 | 배치 특성 | 적합한 상황 (선택 기준) |
+### 1. 컨테이너(부모) 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `display` | Flex 컨테이너 활성화 | `flex`, `inline-flex` | 직계 자식만 Flex 아이템이 됨 |
+| `flex-direction` | 주축(Main Axis) 방향 결정 | `row`(기본), `row-reverse`, `column`, `column-reverse` | 축 방향에 따라 `justify-content`와 `align-items`의 적용 방향이 바뀜 |
+| `flex-wrap` | 아이템 줄바꿈 허용 여부 | `nowrap`(기본), `wrap`, `wrap-reverse` | 기본값(`nowrap`)은 공간이 부족해도 한 줄에 구겨 넣으므로, 카드 목록 등은 `wrap` 필수 |
+| `flex-flow` | 방향 + 줄바꿈 단축 표기 | `row wrap`, `column nowrap` | `flex-direction`과 `flex-wrap`을 한 번에 지정 |
+| `justify-content` | **주축(Main Axis)** 정렬 | `flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly` | 내비게이션 양끝 배치는 `space-between`, 균등 간격은 `space-evenly` |
+| `align-items` | **교차축(Cross Axis)** 한 줄 정렬 | `stretch`(기본), `flex-start`, `center`, `flex-end`, `baseline` | 정중앙 정렬 조합: `display: flex; justify-content: center; align-items: center;` |
+| `align-content` | 교차축 **여러 줄** 정렬 | `stretch`, `flex-start`, `center`, `space-between` | `flex-wrap: wrap`으로 **2줄 이상**이 되었을 때만 동작 |
+| `gap` | 아이템 사이 간격 | `16px`, `12px 24px` (행 열) | `margin`과 달리 바깥쪽 여백을 건드리지 않고 **사이 간격만** 깔끔하게 부여 |
+
+### 2. 아이템(자식) 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `flex-grow` | 남은 공간 확장 비율 | `0`(기본), `1`, `2` | `0`이면 늘어나지 않음. 남은 공간을 균등 분할할 때 `1` 지정 |
+| `flex-shrink` | 공간 부족 시 축소 비율 | `1`(기본), `0` | 아이콘·사이드바 등이 찌그러지지 않게 고정하려면 `flex-shrink: 0` 필수 |
+| `flex-basis` | 아이템의 기본 크기 | `auto`(기본), `0`, `200px`, `30%` | `flex-direction`이 `row`면 너비, `column`이면 높이의 초기 기준점 |
+| `flex` | `grow` + `shrink` + `basis` 단축 | `flex: 1` (`1 1 0%`), `flex: 0 0 240px` | 실무에서 개별 속성보다 단축 표기 권장. **`flex: 1`**은 남은 영역을 꽉 채울 때 가장 많이 씀 |
+| `align-self` | 개별 아이템의 교차축 정렬 덮어쓰기 | `auto`(기본), `flex-start`, `center`, `flex-end` | 부모의 `align-items` 설정을 특정 아이템 하나만 다르게 적용할 때 사용 |
+| `order` | 시각적 배치 순서 변경 | `0`(기본), `-1`, `1`, `2` | 화면 순서만 바꾸고 HTML DOM 순서(탭 키 이동·스크린 리더)는 바뀌지 않으므로 남발 금지 |
+
+---
+
+## CSS Grid (2차원 레이아웃)
+
+### 1. 컨테이너(부모) 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `display` | Grid 컨테이너 활성화 | `grid`, `inline-grid` | 행(Row)과 열(Column)을 동시에 제어 |
+| `grid-template-columns` | 열(가로) 트랙 크기 정의 | `200px 1fr 1fr`, `repeat(3, 1fr)`, `repeat(auto-fit, minmax(250px, 1fr))` | **`fr`**은 남은 공간의 비율 단위. 반응형 카드 그리드는 `auto-fit` + `minmax()` 조합이 표준 |
+| `grid-template-rows` | 행(세로) 트랙 크기 정의 | `80px 1fr 60px`, `repeat(2, auto)` | 전체 페이지 골격(`header / main / footer`) 설계 시 활용 |
+| `grid-template-areas` | 이름으로 영역 지도 작성 | `"header header" "nav main" "footer footer"` | 직관적인 레이아웃 설계 가능. 자식에서 `grid-area: header`로 매핑 |
+| `gap` | 행·열 사이 간격 | `16px`, `20px 12px` (`row-gap` `column-gap`) | 옛 `grid-gap` 대신 표준인 `gap` 사용 |
+| `justify-items` / `align-items` | **셀 내부** 아이템 가로 / 세로 정렬 | `stretch`(기본), `start`, `center`, `end` | 단축 속성: `place-items: center;` |
+| `justify-content` / `align-content` | **그리드 전체**의 가로 / 세로 정렬 | `start`, `center`, `end`, `space-between` | 트랙 합계 크기가 컨테이너보다 작을 때만 동작 |
+| `grid-auto-rows` / `grid-auto-columns` | 명시하지 않은 암묵적 트랙 크기 | `minmax(100px, auto)`, `150px` | 데이터 개수가 가변적일 때 생성되는 새 행의 최소 높이 고정에 유용 |
+| `grid-auto-flow` | 자동 배치 방향 및 빈 공간 채움 | `row`(기본), `column`, `dense` | `dense`는 크기가 다른 아이템 사이의 빈 칸을 뒤의 작은 아이템으로 채움 |
+
+### 2. 아이템(자식) 속성
+
+| 속성 | 역할 | 주요 값 / 문법 예시 | 실무 포인트 |
+| --- | --- | --- | --- |
+| `grid-column` | 아이템이 차지할 **열(가로)** 범위 | `1 / 3`, `1 / -1`, `span 2` | `1 / -1`은 첫 번째 선부터 **마지막 선까지 전체 병합**. `span 2`는 2칸 병합 |
+| `grid-row` | 아이템이 차지할 **행(세로)** 범위 | `1 / 3`, `span 2` | 세로로 여러 행을 병합할 때 사용 |
+| `grid-area` | 영역 이름 지정 또는 범위 단축 | `header`, `1 / 1 / 3 / 3` | `grid-template-areas`와 연결하거나 `row-start / col-start / row-end / col-end`로 지정 |
+| `justify-self` / `align-self` | 개별 아이템의 셀 내 가로 / 세로 정렬 | `auto`(기본), `start`, `center`, `end`, `stretch` | 단축 속성: `place-self: center;` |
+
+### 3. `auto-fit` vs `auto-fill` 비교 (반응형 그리드 핵심)
+
+| 값 | 동작 방식 (아이템 수가 한 줄보다 적을 때) | 적합한 상황 (선택 기준) |
 | --- | --- | --- |
-| `float` | 텍스트가 요소를 감싸는 유동 배치 (레이아웃 용도는 **레거시**) | 기사·블로그 본문에서 이미지 주변을 글자로 감싸는 **원래 목적**에만 제한적으로 사용 |
-| `Flexbox` | 1차원 정렬 (가로 또는 세로 한 축) | 내비게이션 바, 버튼 그룹, 카드 내부 정렬, 요소 중앙 정렬 |
-| `CSS Grid` | 2차원 격자 정렬 (행과 열 동시 제어) | 대시보드, 갤러리, 전체 페이지 골격 레이아웃 |
+| `auto-fit` | 빈 트랙의 너비를 `0`으로 접고, **기존 아이템이 남은 공간을 늘려서 채움** | 카드 개수가 적어도 **화면 가로를 꽉 채워야 할 때** (대부분의 실무 기본값) |
+| `auto-fill` | **빈 트랙의 공간을 그대로 유지**하고 기존 아이템의 너비를 고정 | 검색 결과·상품 목록 등에서 아이템이 1~2개뿐일 때 **카드가 지나치게 길어지는 것을 막아야 할 때** |
+
+---
+
+## Flexbox vs Grid 선택 기준
+
+| 상황 / 기준 | 선택할 방식 | 이유 |
+| --- | --- | --- |
+| **한 방향(가로 또는 세로)** 정렬 | **Flexbox** | 1차원 구조에 최적화되어 코드가 단순하고 유연함 |
+| **행과 열을 동시**에 맞추는 격자 구조 | **Grid** | 대시보드, 달력, 갤러리, 헤더/사이드바/본문 전체 골격에 적합 |
+| **콘텐츠 크기 기준**으로 자연스럽게 배치 | **Flexbox** | 아이템 자체의 크기가 레이아웃을 결정 (예: 태그 목록, 내비게이션 메뉴) |
+| **레이아웃(틀) 기준**으로 콘텐츠를 끼워 맞춤 | **Grid** | 먼저 칸(Track)의 크기를 정의하고 아이템을 배치 (예: 반응형 카드 그리드) |
+| **실무 권장 조합** | **Grid + Flexbox 혼용** | 전체 페이지 골격·카드 배치는 **Grid**, 각 카드 내부(제목·가격·버튼) 정렬은 **Flexbox** |
